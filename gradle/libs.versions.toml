@@ -1,7 +1,7 @@
 [versions]
 dependency-management = "1.1.7"
 embedded-postgres = "2.2.3"
-embedded-postgres-binaries = "18.4.0"
+embedded-postgres-binaries = "19.0.0"
 kotest = "6.2.7"
 kotlin = "2.4.10"
 kotlinx-coroutines = "1.11.0"
