@@ -42,7 +42,7 @@ repositories {
 val logstashLogbackEncoderVersion = "9.0"
 val kotestVersion = "6.2.7"
 val springKotestExtensionVersion = "1.3.0"
-val mockkVersion = "1.14.11"
+val mockkVersion = "1.14.12"
 val tokenSupportVersion = "6.0.12"
 val kotlinxCoroutinesVersion = "1.11.0"
 extra["kotlin-coroutines.version"] = kotlinxCoroutinesVersion
