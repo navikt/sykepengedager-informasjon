@@ -40,7 +40,7 @@ repositories {
 }
 
 val logstashLogbackEncoderVersion = "9.0"
-val kotestVersion = "6.2.3"
+val kotestVersion = "6.2.7"
 val springKotestExtensionVersion = "1.3.0"
 val mockkVersion = "1.14.11"
 val tokenSupportVersion = "6.0.12"
