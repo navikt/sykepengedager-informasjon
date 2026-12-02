@@ -16,11 +16,11 @@ abstract class AppJarArgumentProvider : CommandLineArgumentProvider {
 }
 
 plugins {
-    id("org.springframework.boot") version "4.2.0"
-    id("io.spring.dependency-management") version "1.1.7"
-    kotlin("jvm") version "2.4.10"
-    kotlin("plugin.spring") version "2.4.10"
-    id("org.jlleitschuh.gradle.ktlint") version "14.2.0"
+    alias(libs.plugins.spring.boot)
+    alias(libs.plugins.dependency.management)
+    alias(libs.plugins.kotlin.jvm)
+    alias(libs.plugins.kotlin.spring)
+    alias(libs.plugins.ktlint)
 }
 
 group = "no.nav.syfo"
@@ -39,16 +39,7 @@ repositories {
     }
 }
 
-val logstashLogbackEncoderVersion = "9.0"
-val kotestVersion = "6.2.7"
-val springKotestExtensionVersion = "1.3.0"
-val mockkVersion = "1.14.12"
-val tokenSupportVersion = "6.0.12"
-val kotlinxCoroutinesVersion = "1.11.0"
-extra["kotlin-coroutines.version"] = kotlinxCoroutinesVersion
-val springmockkVersion = "5.0.1"
-val postgresEmbeddedVersion = "2.2.3"
-val postgresRuntimeVersion = "18.4.0"
+extra["kotlin-coroutines.version"] = libs.versions.kotlinx.coroutines.get()
 
 dependencies {
     implementation("org.springframework.boot:spring-boot-starter")
@@ -63,28 +54,28 @@ dependencies {
     implementation("org.jetbrains.kotlin:kotlin-reflect")
     implementation("org.springframework.boot:spring-boot-starter-kafka")
     implementation("tools.jackson.module:jackson-module-kotlin")
-    implementation("no.nav.security:token-client-spring:$tokenSupportVersion")
-    implementation("no.nav.security:token-validation-spring:$tokenSupportVersion")
+    implementation(libs.token.client.spring)
+    implementation(libs.token.validation.spring)
 
     runtimeOnly("io.micrometer:micrometer-registry-prometheus")
-    implementation("net.logstash.logback:logstash-logback-encoder:$logstashLogbackEncoderVersion")
+    implementation(libs.logstash.logback.encoder)
     runtimeOnly("org.postgresql:postgresql")
     testImplementation("org.springframework.boot:spring-boot-starter-test")
-    testImplementation("io.mockk:mockk:$mockkVersion")
-    testImplementation("io.kotest:kotest-runner-junit5:$kotestVersion")
-    testImplementation("io.kotest:kotest-runner-junit5-jvm:$kotestVersion")
-    testImplementation("io.kotest:kotest-assertions-core:$kotestVersion")
-    testImplementation("io.kotest:kotest-property:$kotestVersion")
-    testImplementation("io.kotest:kotest-extensions-spring:$kotestVersion")
+    testImplementation(libs.mockk)
+    testImplementation(libs.kotest.runner.junit5)
+    testImplementation(libs.kotest.runner.junit5.jvm)
+    testImplementation(libs.kotest.assertions.core)
+    testImplementation(libs.kotest.property)
+    testImplementation(libs.kotest.extensions.spring)
     testImplementation("org.springframework.kafka:spring-kafka-test")
-    testImplementation("io.zonky.test:embedded-postgres:$postgresEmbeddedVersion")
-    testImplementation(platform("io.zonky.test.postgres:embedded-postgres-binaries-bom:$postgresRuntimeVersion"))
-    testImplementation("no.nav.security:token-validation-spring-test:$tokenSupportVersion")
-    testImplementation("com.ninja-squad:springmockk:$springmockkVersion")
-    testCompileOnly("org.jetbrains.kotlinx:kotlinx-coroutines-reactor:$kotlinxCoroutinesVersion")
+    testImplementation(libs.embedded.postgres)
+    testImplementation(platform(libs.embedded.postgres.binaries.bom))
+    testImplementation(libs.token.validation.spring.test)
+    testImplementation(libs.springmockk)
+    testCompileOnly(libs.kotlinx.coroutines.reactor)
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
-    runtimeOnly("org.jetbrains.kotlinx:kotlinx-coroutines-core:$kotlinxCoroutinesVersion")
-    runtimeOnly("org.jetbrains.kotlinx:kotlinx-coroutines-reactor:$kotlinxCoroutinesVersion")
+    runtimeOnly(libs.kotlinx.coroutines.core)
+    runtimeOnly(libs.kotlinx.coroutines.reactor)
 }
 
 tasks {
