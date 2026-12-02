@@ -47,7 +47,7 @@ val tokenSupportVersion = "6.0.12"
 val kotlinxCoroutinesVersion = "1.11.0"
 extra["kotlin-coroutines.version"] = kotlinxCoroutinesVersion
 val springmockkVersion = "5.0.1"
-val postgresEmbeddedVersion = "2.2.2"
+val postgresEmbeddedVersion = "2.2.3"
 val postgresRuntimeVersion = "18.4.0"
 
 dependencies {
