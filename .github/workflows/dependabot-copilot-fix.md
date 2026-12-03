@@ -31,7 +31,7 @@ on:
     - name: Velg Dependabot-PR
       # Den delte delen leser outputs fra steget med id select.
       id: select
-      uses: navikt/teamesyfo-github-actions-workflows/actions/dependabot-automerge/copilot-fix@4a7c2679f8ba876df4853a06bc998c631265ff45
+      uses: navikt/teamesyfo-github-actions-workflows/actions/dependabot-automerge/copilot-fix@eed7648bd5b9bff6863eeda0cf52e8c7e346b036
       with:
         pr-number: ${{ github.event.inputs.pr-number }}
 
@@ -66,7 +66,7 @@ network:
 
 # Velgeren, jobbene, verktøyene, safe-outputs og den felles prompten.
 imports:
-  - uses: navikt/teamesyfo-github-actions-workflows/.github/workflows/shared/dependabot-copilot-fix.md@4a7c2679f8ba876df4853a06bc998c631265ff45
+  - uses: navikt/teamesyfo-github-actions-workflows/.github/workflows/shared/dependabot-copilot-fix.md@eed7648bd5b9bff6863eeda0cf52e8c7e346b036
     with:
       ci-start: ready-for-review
 ---
@@ -77,4 +77,3 @@ imports:
   bruker Zonky embedded PostgreSQL og trenger ikke Docker.
 - Følg `.github/copilot-instructions.md`, også om coroutine-avhengighetene som
   må beholdes selv om kompilering og tester går gjennom.
-- Ikke endre Gradle-wrapperen, byggeskriptene eller versjonskatalogen.
