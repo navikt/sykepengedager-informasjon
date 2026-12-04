@@ -41,6 +41,16 @@ repositories {
 
 extra["kotlin-coroutines.version"] = libs.versions.kotlinx.coroutines.get()
 
+// Spring dependency management would align ktlint's embedded Kotlin compiler with the project's
+// Kotlin version, which ktlint cannot parse with. Keep the Kotlin versions ktlint itself requests.
+configurations.matching { it.name.startsWith("ktlint") }.configureEach {
+    resolutionStrategy.eachDependency {
+        if (requested.group == "org.jetbrains.kotlin" && requested.version != null) {
+            useVersion(requested.version!!)
+        }
+    }
+}
+
 dependencies {
     constraints {
         implementation(libs.lz4.java) {
