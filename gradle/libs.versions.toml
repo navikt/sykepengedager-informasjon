@@ -12,7 +12,7 @@ mockk = "1.14.12"
 snappy-java = "1.1.10.12"
 spring-boot = "4.2.0"
 springmockk = "5.0.1"
-token-support = "6.0.12"
+token-support = "7.1.1"
 
 [libraries]
 embedded-postgres = { module = "io.zonky.test:embedded-postgres", version.ref = "embedded-postgres" }
