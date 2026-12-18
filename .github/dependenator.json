@@ -9,6 +9,6 @@
     "github-package-registry-mirror.gc.nav.no"
   ],
   "instructions": "- Kjør `./gradlew build`. Den kjører også ktlint og testene. Databasetestene\n  bruker Zonky embedded PostgreSQL og trenger ikke Docker.\n- Følg `.github/copilot-instructions.md`, også om coroutine-avhengighetene som\n  må beholdes selv om kompilering og tester går gjennom.",
-  "ref": "05d4a712018f2f73cb7df236721f39fa5fa34050",
+  "ref": "67c44a0c8debc9163fbad45a56508cf8e71f46a4",
   "profile": "gradle"
 }
